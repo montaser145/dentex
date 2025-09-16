@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .interactive-link {
+    @apply transition-transform duration-200 ease-out hover:scale-105 active:scale-[1.2] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/50;
+  }
+}
+
+/* Pulse animation for post-click expansion */
+@keyframes pulse-click {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.09); }
+  100% { transform: scale(1); }
+}
+
+/* Trigger a short pulse when the element gains focus (after click) */
+.interactive-link:focus { animation: pulse-click 220ms ease-out; }
+.press-grow:focus { animation: pulse-click 220ms ease-out; }
+
+@layer utilities {
+  /* Generic press-to-enlarge helper without color changes */
+  .press-grow {
+    @apply active:scale-[1.2] transition-transform duration-150 ease-out;
+  }
+  /* Use on light/white buttons to show a subtle darker-white on press */
+  .press-offwhite {
+    @apply active:bg-gray-100; /* dark white */
+  }
+}
